@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiện Ích Số & Trợ Lý AI — Liên Hệ & Dịch Vụ</title>
+  <!-- Load Google Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0A0C10',
+            cardDark: '#151922',
+            cardHover: '#1B202C',
+            cyanGlow: '#38BDF8',
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle glassmorphism and aurora effects */
+    body {
+      background-color: #0A0C10;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .aurora-bg {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 600px;
+      height: 420px;
+      background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.16), transparent 60%),
+                  radial-gradient(circle at 75% 25%, rgba(139, 92, 246, 0.15), transparent 60%),
+                  radial-gradient(circle at 50% 60%, rgba(37, 99, 235, 0.12), transparent 70%);
+      filter: blur(45px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glass-card {
+      background: rgba(21, 25, 34, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card:hover {
+      background: rgba(28, 34, 46, 0.95);
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .zalo-featured {
+      background: linear-gradient(135deg, rgba(21, 25, 34, 0.95) 0%, rgba(14, 38, 66, 0.85) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: 0 8px 30px -8px rgba(56, 189, 248, 0.22);
+    }
+
+    .zalo-featured:hover {
+      border-color: rgba(56, 189, 248, 0.7);
+      box-shadow: 0 12px 34px -6px rgba(56, 189, 248, 0.32);
+    }
+
+    /* Highlight ring animation when user selects a service card */
+    @keyframes highlightRing {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); border-color: #38BDF8; }
+      50% { box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.15); border-color: #7DD3FC; }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+
+    .highlight-pulse {
+      animation: highlightRing 1.2s ease-out 2;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between px-4 py-8 sm:py-12 relative">
+  <!-- Ambient Aurora Lighting -->
+  <div class="aurora-bg" aria-hidden="true"></div>
+
+  <!-- Main Centered Mobile-First Container -->
+  <main class="w-full max-w-[460px] relative z-10 flex flex-col gap-6">
+    
+    <!-- 1. PROFILE HEADER -->
+    <header class="flex flex-col items-center text-center pt-2">
+      <!-- Glowing AI Avatar -->
+      <div class="relative mb-4">
+        <div class="w-24 h-24 rounded-full p-[2px] bg-gradient-to-tr from-cyan-400 via-blue-500 to-purple-500 shadow-[0_0_32px_rgba(56,189,248,0.3)]">
+          <div class="w-full h-full rounded-full bg-[#0E121A] flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/10 to-purple-500/10"></div>
+            <!-- 4-Point AI Sparkle Star Icon -->
+            <svg class="w-11 h-11 drop-shadow-[0_0_12px_rgba(56,189,248,0.75)]" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="starGrad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7DD3FC" />
+                  <stop offset="50%" stop-color="#38BDF8" />
+                  <stop offset="100%" stop-color="#A855F7" />
+                </linearGradient>
+              </defs>
+              <path d="M24 4C24.8 15.8 32.2 23.2 44 24C32.2 24.8 24.8 32.2 24 44C23.2 32.2 15.8 24.8 4 24C15.8 23.2 23.2 15.8 24 4Z" fill="url(#starGrad)" />
+              <path d="M37 7C37.3 10.7 39.3 12.7 43 13C39.3 13.3 37.3 15.3 37 19C36.7 15.3 34.7 13.3 31 13C34.7 12.7 36.7 10.7 37 7Z" fill="#BAE6FD" opacity="0.85" />
+            </svg>
+          </div>
+        </div>
+        <!-- Online Status Pill -->
+        <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-[#111827] border border-emerald-500/40 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 shadow-md whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping absolute"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 relative"></span>
+          <span class="text-[11px] font-medium text-emerald-300 tracking-tight">Đang trực tuyến</span>
+        </div>
+      </div>
+
+      <!-- Display Name & Verified Checkmark -->
+      <div class="flex items-center justify-center gap-1.5 mt-1">
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
+          Tiện Ích Số & Trợ Lý AI
+        </h1>
+        <!-- Verified Badge SVG -->
+        <svg class="w-5 h-5 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="Đã xác minh">
+          <path d="M12 2L14.8 4.2L18.3 3.9L19.6 7.2L22.6 9.1L21.9 12.5L23.5 15.7L20.9 18L20.6 21.5L17.1 22.1L14.7 24.7L12 23.2L9.3 24.7L6.9 22.1L3.4 21.5L3.1 18L0.5 15.7L2.1 12.5L1.4 9.1L4.4 7.2L5.7 3.9L9.2 4.2L12 2Z" fill="#0EA5E9" opacity="0.2"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25c.46 0 .9.2 1.2.55l1.73 2.02 2.63-.3c.45-.05.9.12 1.2.46l1.78 1.98 2.46 1.01c.42.17.73.54.82.99l.54 2.6 1.72 2.03c.3.35.4.82.27 1.26l-.77 2.54.48 2.61c.08.45-.07.91-.4 1.23l-1.92 1.84-.86 2.51c-.15.43-.51.75-.95.86l-2.58.62-1.98 1.78c-.34.3-.81.41-1.25.29L12 21.75l-2.56.73c-.44.12-.91.01-1.25-.29l-1.98-1.78-2.58-.62a1.35 1.35 0 0 1-.95-.86l-.86-2.51-1.92-1.84a1.35 1.35 0 0 1-.4-1.23l.48-2.61-.77-2.54a1.35 1.35 0 0 1 .27-1.26l1.72-2.03.54-2.6c.09-.45.4-.82.82-.99l2.46-1.01 1.78-1.98c.3-.34.75-.51 1.2-.46l2.63.3 1.73-2.02c.3-.35.74-.55 1.2-.55Zm4.03 7.72a.75.75 0 0 0-1.06-1.06l-4.22 4.22-1.72-1.72a.75.75 0 1 0-1.06 1.06l2.25 2.25c.3.3.77.3 1.06 0l4.75-4.75Z" fill="#38BDF8"/>
+        </svg>
+      </div>
+
+      <!-- Bio Tagline -->
+      <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed max-w-[380px]">
+        Nâng cấp tài khoản chính chủ • Kích hoạt 5–10 phút • Bảo hành trọn gói
+      </p>
+    </header>
+
+    <!-- 2. PRIMARY CONTACT LINKS (ZALO, TELEGRAM, FACEBOOK) -->
+    <section id="contact-section" aria-label="Kênh liên hệ trực tiếp" class="flex flex-col gap-3">
+      
+      <!-- Button 1: ZALO (Primary Highlighted) -->
+      <div id="card-zalo" class="zalo-featured rounded-2xl p-2 flex items-center justify-between gap-2 transition-all">
+        <a href="https://zalo.me/0853445839" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 flex-1 min-w-0 p-1.5 rounded-xl group">
+          <!-- Zalo Custom SVG Badge -->
+          <div class="w-12 h-12 rounded-xl bg-[#0068FF] flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(0,104,255,0.45)] group-hover:scale-105 transition-transform">
+            <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 6C13.5066 6 5 13.3462 5 22.4082C5 27.549 7.7429 32.1342 12.0378 35.1449L10.35 41.25C10.1842 41.8495 10.7689 42.3821 11.3487 42.161L18.2344 39.5349C20.0725 40.0448 22.0056 40.3163 24 40.3163C34.4934 40.3163 43 32.9701 43 23.9082C43 14.8462 34.4934 6 24 6Z" fill="white"/>
+              <text x="24" y="27.5" text-anchor="middle" fill="#0068FF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.5">Zalo</text>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm sm:text-[15px] font-bold text-white truncate">Nhắn tin Zalo (Tư vấn 24/7)</span>
+            </div>
+            <span class="text-xs text-sky-300 font-medium mt-0.5 truncate">SĐT/Zalo: 0853.445.839</span>
+          </div>
+        </a>
+        <!-- Quick Copy Button -->
+        <button
+          type="button"
+          onclick="copyText('0853445839', 'Đã sao chép số Zalo: 0853445839')"
+          class="px-3 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 active:scale-95 border border-sky-400/30 text-sky-300 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all cursor-pointer"
+          title="Sao chép số Zalo"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Sao chép</span>
+        </button>
+      </div>
+
+      <!-- Button 2: TELEGRAM -->
+      <div id="card-telegram" class="glass-card rounded-2xl p-2 flex items-center justify-between gap-2">
+        <a href="https://t.me/Cvinh30" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 flex-1 min-w-0 p-1.5 rounded-xl group">
+          <!-- Telegram Custom SVG Badge -->
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#1D93D2] to-[#38B6FF] flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(38,165,228,0.35)] group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white -ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="text-sm sm:text-[15px] font-bold text-white truncate">Liên hệ qua Telegram</span>
+            <span class="text-xs text-slate-400 font-medium mt-0.5 truncate">@Cvinh30</span>
+          </div>
+        </a>
+        <!-- Quick Copy Button -->
+        <button
+          type="button"
+          onclick="copyText('@Cvinh30', 'Đã sao chép Telegram: @Cvinh30')"
+          class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-slate-300 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all cursor-pointer"
+          title="Sao chép username Telegram"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Sao chép</span>
+        </button>
+      </div>
+
+      <!-- Button 3: FACEBOOK -->
+      <div id="card-facebook" class="glass-card rounded-2xl p-2 flex items-center justify-between gap-2">
+        <a href="https://www.facebook.com/share/1ABY7NZ2hp/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 flex-1 min-w-0 p-1.5 rounded-xl group">
+          <!-- Facebook Custom SVG Badge -->
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#1877F2] to-[#3B82F6] flex items-center justify-center shrink-0 shadow-[0_4px_16px_rgba(24,119,242,0.35)] group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="text-sm sm:text-[15px] font-bold text-white truncate">Nhắn tin qua Facebook</span>
+            <span class="text-xs text-slate-400 font-medium mt-0.5 truncate">Trang cá nhân / Hỗ trợ trực tiếp</span>
+          </div>
+        </a>
+        <!-- Quick Copy Button -->
+        <button
+          type="button"
+          onclick="copyText('https://www.facebook.com/share/1ABY7NZ2hp/', 'Đã sao chép liên kết Facebook!')"
+          class="px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 border border-white/10 text-slate-300 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all cursor-pointer"
+          title="Sao chép link Facebook"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Sao chép</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- 3. FEATURED SERVICES BENTO GRID -->
+    <section aria-labelledby="services-heading" class="mt-2">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h2 id="services-heading" class="text-[11px] font-bold tracking-[0.12em] uppercase text-slate-400">
+          DANH MỤC TIỆN ÍCH NỔI BẬT
+        </h2>
+        <span class="text-[11px] text-slate-500">Chạm để tư vấn</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Service 1: Gemini Pro -->
+        <button type="button" onclick="selectService('Gemini Pro (3 Tháng)')" class="glass-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 border-cyan-500/25 relative overflow-hidden group cursor-pointer">
+          <div class="flex items-start justify-between gap-1.5 w-full">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C12.4 7.9 16.1 11.6 22 12C16.1 12.4 12.4 16.1 12 22C11.6 16.1 7.9 12.4 2 12C7.9 11.6 11.6 7.9 12 2Z"/>
+              </svg>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 shadow-[0_0_12px_rgba(56,189,248,0.3)] whitespace-nowrap">
+              Mới về hàng
+            </span>
+          </div>
+          <div>
+            <h3 class="text-xs sm:text-[13px] font-bold text-white group-hover:text-cyan-300 transition-colors">
+              Gemini Pro (3 Tháng)
+            </h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">
+              Mở khóa 4 Hydrogen & 4 Neon, tặng kèm Google Antigravity
+            </p>
+          </div>
+        </button>
+
+        <!-- Service 2: Spotify Premium -->
+        <button type="button" onclick="selectService('Spotify Premium')" class="glass-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 group cursor-pointer">
+          <div class="flex items-start justify-between gap-1.5 w-full">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400 shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.622.622 0 01-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 11-.277-1.215c3.809-.87 7.076-.496 9.713 1.115a.623.623 0 01.206.857zm1.224-2.723a.78.78 0 01-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 01-.452-1.493c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 01.255 1.074zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 11-.543-1.794c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 01-.954 1.612z"/>
+              </svg>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/10 text-slate-200 border border-white/15 whitespace-nowrap">
+              Phổ biến
+            </span>
+          </div>
+          <div>
+            <h3 class="text-xs sm:text-[13px] font-bold text-white group-hover:text-emerald-300 transition-colors">
+              Spotify Premium
+            </h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">
+              Nghe nhạc chất lượng cao, không quảng cáo, tải offline
+            </p>
+          </div>
+        </button>
+
+        <!-- Service 3: ChatGPT Plus & Claude Pro -->
+        <button type="button" onclick="selectService('ChatGPT Plus & Claude Pro')" class="glass-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 group cursor-pointer">
+          <div class="w-8 h-8 rounded-lg bg-purple-500/15 border border-purple-400/25 flex items-center justify-center text-purple-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xs sm:text-[13px] font-bold text-white group-hover:text-purple-300 transition-colors">
+              ChatGPT Plus & Claude Pro
+            </h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">
+              Phân tích tài liệu, viết code & giải bài chuyên sâu
+            </p>
+          </div>
+        </button>
+
+        <!-- Service 4: YouTube Premium & Netflix -->
+        <button type="button" onclick="selectService('YouTube Premium & Netflix')" class="glass-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 group cursor-pointer">
+          <div class="w-8 h-8 rounded-lg bg-rose-500/15 border border-rose-400/25 flex items-center justify-center text-rose-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4 5a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2H4zm6 4.5l5.5 3-5.5 3v-6z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xs sm:text-[13px] font-bold text-white group-hover:text-rose-300 transition-colors">
+              YouTube Premium & Netflix
+            </h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">
+              Xem video tắt màn hình, phim 4K sắc nét
+            </p>
+          </div>
+        </button>
+
+        <!-- Service 5: Duolingo & Quizlet Plus -->
+        <button type="button" onclick="selectService('Duolingo & Quizlet Plus')" class="glass-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 group cursor-pointer">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-400/25 flex items-center justify-center text-amber-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xs sm:text-[13px] font-bold text-white group-hover:text-amber-200 transition-colors">
+              Duolingo & Quizlet Plus
+            </h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">
+              Học ngoại ngữ & thẻ ghi nhớ không giới hạn
+            </p>
+          </div>
+        </button>
+
+        <!-- Service 6: Locket Gold & Zoom Pro -->
+        <button type="button" onclick="selectService('Locket Gold & Zoom Pro')" class="glass-card rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 group cursor-pointer">
+          <div class="w-8 h-8 rounded-lg bg-blue-500/15 border border-blue-400/25 flex items-center justify-center text-blue-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xs sm:text-[13px] font-bold text-white group-hover:text-blue-200 transition-colors">
+              Locket Gold & Zoom Pro
+            </h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">
+              Mở khóa tính năng & họp trực tuyến ổn định
+            </p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. TRUST BADGES & FOOTER -->
+    <footer class="mt-2 flex flex-col items-center gap-4 pb-4">
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <span class="px-3 py-1.5 rounded-full bg-[#151922] border border-white/10 text-[11px] font-medium text-slate-300">
+          ⚡ Kích hoạt 5–10p
+        </span>
+        <span class="px-3 py-1.5 rounded-full bg-[#151922] border border-white/10 text-[11px] font-medium text-slate-300">
+          🔒 Chính chủ 100%
+        </span>
+        <span class="px-3 py-1.5 rounded-full bg-[#151922] border border-white/10 text-[11px] font-medium text-slate-300">
+          🛡️ Bảo hành theo gói
+        </span>
+      </div>
+
+      <p class="text-xs text-slate-500 font-medium text-center">
+        Hỗ trợ nhanh gọn • Uy tín • Tận tâm
+      </p>
+    </footer>
+  </main>
+
+  <!-- Floating Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 w-[90%] max-w-[380px]"
+  >
+    <div class="bg-[#182030]/95 backdrop-blur-md border border-cyan-400/40 text-white px-4 py-3 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.6)] flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+      <span id="toast-message" class="leading-snug">Đã sao chép thông tin!</span>
+    </div>
+  </div>
+
+  <script>
+    let toastTimeout = null;
+
+    /**
+     * Displays a sleek floating toast notification at the bottom of the screen
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 3000);
+    }
+
+    /**
+     * Copies text to clipboard reliably even inside restricted in-app browsers (TikTok/Facebook)
+     */
+    function copyText(text, feedbackMessage) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+        const successful = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (successful) {
+          showToast(feedbackMessage);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(feedbackMessage));
+        }
+      } catch (err) {
+        showToast('Vui lòng nhấn giữ để sao chép: ' + text);
+      }
+    }
+
+    /**
+     * Smoothly scrolls to the contact links and highlights them when a service card is clicked
+     */
+    function selectService(serviceName) {
+      const contactSection = document.getElementById('contact-section');
+      const cards = ['card-zalo', 'card-telegram', 'card-facebook'];
+
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      cards.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove('highlight-pulse');
+          void el.offsetWidth; // Trigger reflow to restart animation
+          el.classList.add('highlight-pulse');
+        }
+      });
+
+      showToast(`Chọn Zalo, Telegram hoặc Facebook bên trên để tư vấn gói ${serviceName}!`);
+    }
+  </script>
+</body>
+</html>
